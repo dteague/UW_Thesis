@@ -26,15 +26,20 @@
 
 \clearpage\pagenumbering{roman}  % This makes the page numbers Roman (i, ii, etc)
 
+\advisorname{Advisor}
+\advisortitle{Professor}
+
+\makeatletter
 \title{Not Finished, But Abandoned}
 \author{Buckingham B.~Badger}
 \department{Physics}
 \oralexamdate{The Future}
-\committeeone{Iam A. Professor, Professor, Physics}
+\committeeone{\@advisorname, \@advisortitle, Physics}
 \committeetwo{Iam A. Professor, Professor, Physics}
 \committeethree{Iam A. Professor, Assistant Professor, Physics}
 \committeefour{Iam A. Professor, Associate Professor, Physics}
 \committeefive{Iam A. Professor, Associate Professor, Astronomy}
+\makeatother
 
 % if you use any additional committe members you will need to uncomment
 % the corresponding lines 107 and/or 108 in thesisdef.tex You may also need
@@ -79,10 +84,10 @@
 % \include{backmatter/appendix1}
 % \end{appendices}
 
-%% Are you a big nerd with a colophon?  Add it here.
-\begin{colophon}
-\input{backmatter/colophon}
-\end{colophon}
+% %% Are you a big nerd with a colophon?  Add it here.
+% \begin{colophon}
+% \input{backmatter/colophon}
+% \end{colophon}
 
 %% McBride is a very nice style (some version is included in this distribution)
 \bibliographystyle{cms_unsrt}
