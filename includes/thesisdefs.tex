@@ -81,7 +81,12 @@
 
    % \vspace*{0.1in}
     \begin{center}
-      {\textbf{\expandafter\uppercase\expandafter{\@title}}} \\[\@thesistitlebigskip]
+      \begin{spacing}{2}
+        {\huge\textbf{\expandafter\uppercase\expandafter{\@title}}}
+      \end{spacing}
+      \vspace{2em}
+      % \\[\@thesistitlebigskip]
+
        by \\[\@thesistitlemedskip]
       \@author \\[\@thesistitlebigskip]
       \@doctype\ submitted in partial fulfillment of \\
@@ -90,7 +95,7 @@
       \@department \\[\@thesistitlebigskip]
       at the \\[\@thesistitlebigskip]
       UNIVERSITY OF WISCONSIN--MADISON\\[\@thesistitlebigskip]
-      \@date \\[\@thesistitlebigskip]
+      \the\year \\[\@thesistitlebigskip]
     \end{center}
 % section added by Steven Baumgart on 3/2012
 % adds committee list to the title page
@@ -252,19 +257,6 @@
   \addcontentsline{toc}{chapter}{CONVENTIONS}}
 \def\endconventions{\par\newpage}
 
-
-%=============================================================================
-% COLOPHON
-%=============================================================================
-% The colophon environment must do the following:
-% - produce the table of contents entry for the nomenclature section
-% - start a new page with COLOPHON centered two inches from the top
-%=============================================================================
-\def\colophon{\separatorpage{THIS PAGE LEFT INTENTIONALLY BLANK}
-  \chapter*{Colophon}
-  \addcontentsline{toc}{chapter}{Colophon}}
-\def\endcolophon{\par\newpage}
-
 %=============================================================================
 % LIST OF SYMBOLS
 %=============================================================================
@@ -301,7 +293,7 @@
 \def\acks{
   \chapter*{Acknowledgments}
 }
-\def\endacks{\par\newpage}
+\def\endacks{\par\hspace{1em}}
 
 %=============================================================================
 % DEDICATION

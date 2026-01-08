@@ -14,172 +14,139 @@
 % You, the user, still hold the copyright to any document you produce
 % with this software (like your dissertation).
 %% You should use natbib
-%\IfFileExists{natbib.sty}{%
-\usepackage[numbers,sort&compress]{natbib}%
+
+% helpful editing includes
+% \usepackage{refcheck}
+% \usepackage{lineno}
+% \linenumbers
+
+% Formatting includes
+\usepackage{subfiles}
+% Reading format
+\usepackage[inner=1.0in, outer=1.25in, top=1.0in, bottom=1.7in]{geometry}
+% Print format
+% \usepackage[inner=1.5in, outer=1.25in, top=1.0in, bottom=1.5in]{geometry}
+\usepackage[numbers,square,comma,sort&compress]{natbib}%
 \usepackage{multirow}
-%}{}
-%\IfFileExists{hypernat.sty}{%
-%\usepackage{hypernat}%
-%}{}
+\usepackage{multicol}
 \usepackage{fancyvrb}
-%% You probably need appendix, if you want appendices
-\IfFileExists{appendix.sty}{%
-\usepackage{appendix}%
-}{}
+\usepackage{appendix}
+\usepackage{mdframed}
+
+% Stuff for figures
+\usepackage{ifpdf}
+\ifpdf
+  \usepackage[pdftex]{graphicx}
+\fi
+\usepackage{feynmp}
+\DeclareGraphicsRule{*}{mps}{*}{}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{hobby,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.8}
+\usepackage[e]{esvect} % option 'a' selects arrow style
+\usepackage{float}
+
+% Font stuff
+\usepackage{amssymb}
+\usepackage{amsmath,accents}
+\usepackage[final]{microtype}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Crimson Text}[Scale=MatchLowercase, UprightFeatures={SmallCapsFont={Bodoni Moda SC}}]
+\setmonofont{Courier Prime}[Scale=MatchLowercase]
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\setmathfont[range={`𝜓}, Scale=MatchLowercase]{texgyrepagella-math.otf}
+\usepackage{xspace}
+\usepackage{subdepth}%
+\usepackage[lines=3, loversize=0.2]{lettrine}
+\usepackage{dirtytalk}
+\usepackage{euscript}
+\usepackage{slashed}
+\usepackage{dsfont}
+\usepackage{xfrac}
+
+% Table packages
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+% to be sorted
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{changepage}
+\usepackage{listings}%
+\usepackage[perpage,symbol*]{footmisc}
+\DefineFNsymbols{symbols}{%
+  \dagger \ddagger \S \P % first level
+  ** \dagger\dagger \ddagger\ddagger % second level
+}
+\setfnsymbol{symbols}
+\usepackage{calc}
+
+% Possibly add enum fixes
+\usepackage{enumitem}
+\setlist{noitemsep, topsep=3pt, parsep=0pt, itemsep=0pt}
 
 %% the spacing in memoir is weird, you'll need to use this
 \DisemulatePackage{setspace}
 \usepackage[onehalfspacing]{setspace}
 
-%% geometry package to help with margins on title page
-\usepackage{geometry}
+\newcommand{\firstsecspace}{1.2em}
 
-%% List setup; the ``hanglist`` environment will allow you to have
-%% nicely-typeset enumerated lists (i.e. with the numbers hanging in
-%% the margins).  You need at least version 2.1 of enumitem.sty.  If
-%% you don't have enumitem installed at all, hanglist will just be an
-%% alias for enumerate.
-\IfFileExists{enumitem.sty}{%
-\usepackage[loadonly]{enumitem}[2007/06/30]%
-\newlist{hanglist}{enumerate}{1}% 
-\setlist[hanglist]{label=\arabic*.}%
-\setlist[hanglist,1]{leftmargin=0pt}%
-}{%
-\newenvironment{hanglist}{\begin{enumerate}}{\end{enumerate}}%
+\makeatletter
+\makechapterstyle{dylan}{%
+  \chapterstyle{default}
+  \renewcommand*{\chapnumfont}{\normalfont\HUGE\scshape}
+  \renewcommand*{\chaptitlefont}{\normalfont\huge\scshape}
+  \settowidth{\chapindent}{\chapnumfont 111}
+  \setlength{\afterchapskip}{3em}
+  \renewcommand*{\chapterheadstart}{\begingroup
+      \vspace*{5\onelineskip}%
+      \begin{adjustwidth}{}{-\chapindent}%
+      \hrulefill
+      \smash{\rule{0.4pt}{15mm}}
+      \end{adjustwidth}\endgroup}
+  \renewcommand*{\printchaptername}{}
+  \renewcommand*{\chapternamenum}{}
+  \renewcommand*{\printchapternum}{%
+      \begin{adjustwidth}{}{-\chapindent}
+      \hfill
+      \raisebox{10mm}[0pt][0pt]{\chapnumfont \@chapapp\ \thechapter}%
+                                \hspace*{1em}
+      \end{adjustwidth}\vspace*{-3.0\onelineskip}}
+  % \renewcommand*{\afterchaptertitle}{%
+  %     \vskip\vspace*{5\onelineskip}}
+  \renewcommand*{\printchaptertitle}[1]{%
+      \ifx##1\bibname
+        \vspace{-2.5em}
+        \raggedright {\chaptitlefont ##1}\par\nobreak
+      \else
+        \vskip\onelineskip
+        \raggedright {\chaptitlefont ##1}\par\nobreak
+      \fi}
 }
 
-\setcitestyle{square}
-\setcitestyle{comma}
-%% Comment out any of these that you don't want
-\usepackage{amssymb}
-\usepackage{amsmath}
-\usepackage{amsthm}
-%\usepackage{theorem}
-\usepackage{hyperref}
-
-\IfFileExists{mathpartir.sty}{%
-\usepackage{mathpartir}%
-}{}
-
-%%%%% LISTINGS package and setup
-\IfFileExists{listings.sty}{%
-\usepackage{listings}%
-}{}
-
-
-
-%% Get rid of ugly borders around PDF hyperlinks (e.g. for cross-references, bib entries, or URLs)
-\hypersetup{pdfborder = 0 0 0}
-
-%% You want microtype.
-\IfFileExists{microtype.sty}{%
-\usepackage[protrusion=true,expansion=true]{microtype}%
-}{}
-
-%\pagestyle{thesisdraft}
-
-% Surround parts of graphics with box
-\usepackage{boxedminipage}
-
-%% booktabs (thx to Nate Rosenblum for bringing this beautiful package
-%% to my attention)
-\IfFileExists{booktabs.sty}{%
-\usepackage{booktabs}%
-}{}
-
-% This is now the recommended way for checking for PDFLaTeX:
-\usepackage{ifpdf}
-
-%% Avoid ugly "Type 3" fonts
-\usepackage{lmodern}
-\usepackage[T1]{fontenc}
-
-%% Substitute your favorite serif and sans fonts here....
-%\IfFileExists{tgpagella.sty}{%
-%% TeX Gyre pagella, like Palatino
-%\usepackage{tgpagella}%
-%}{}
-%
-%\usepackage[LY1]{eulervm}
-
-\ifpdf
-\usepackage[pdftex]{graphicx}
-\else
-\usepackage{graphicx}
-\fi
-
-\usepackage{makeidx}
-\makeindex
-
-{\theoremstyle{plain}
-\newtheorem{thm}{Theorem}[chapter]
-\newtheorem{cor}[thm]{Corollary}
-\newtheorem{define}[thm]{Definition}
-\newtheorem{exmpl}[thm]{Example}
-}
-{\theoremstyle{remark}
-\newtheorem{rmk}[thm]{Remark}
-}
-
-\newtheoremstyle{customsty1}
-{3pt}%
-{3pt}%
-{}% --- body font
-{}% --- indent amount
-{\bfseries}% --- Theorem head font
-{:}% --- Punctuation after head
-{.5em}% --- space after head
-{}% --- theorem head spec (can be left empty, meaning 'normal')
-
-% Define 'newtheorems' that use ``customsty1''
-{\theoremstyle{customsty1} 
-}
-
-% % % FOR COMPATIBILITY WITH STUFF BROUGHT OVER FROM TDR
-%\usepackage[sfup=ams]{mathalpha}
-\IfFileExists{hepparticles.sty}{%
-\usepackage{hepparticles}%
-}{}
-\IfFileExists{subdepth.sty}{%
-\usepackage{subdepth}%
-}{}
-\IfFileExists{topcapt.sty}{%
-\usepackage{topcapt}%
-}{}
-%\IfFileExists{ulem.sty}{%
-%\usepackage{ulem}%
-%}{}
-\IfFileExists{heppennames2.sty}{%
-	\usepackage[italic,italicGreek]{heppennames2}%
-}{}
-%\usepackage{xifthen}
-%\usepackage{ifthenx}
-\IfFileExists{ptdr-definitions.sty}{%
-\usepackage{ptdr-definitions}%
-}{}
-
-%\usepackage[Euler]{upgreek}
-%%% NB: the ``deposit'' chapter- and page- styles should conform to UW
-%%% requirements.  If you are producing a pretty version of your
-%%% dissertation for web use later, you will certainly want to make
-%%% your own chapter and page styles.
-
-\makechapterstyle{deposit}{%
-  \renewcommand{\chapterheadstart}{}
+\makechapterstyle{regular}{%
   \renewcommand{\printchaptername}{}
   \renewcommand{\chapternamenum}{}
-  \renewcommand{\printchapternum}{\parbox{2em}{\MakeLowercase{\Large\scshape\thechapter{}}} }
+  \renewcommand{\chaptitlefont}{\normalfont\Huge\scshape}
+  \renewcommand{\printchaptertitle}{\chaptitlefont}
+  \renewcommand{\printchapternum}{}
+  \renewcommand{\chapternamenum}{}
   \renewcommand{\afterchapternum}{}
-  \renewcommand{\printchaptertitle}[1]{%
-  \raggedright\Large\scshape\MakeLowercase{##1}}
-  \renewcommand{\afterchaptertitle}{%
-  \vskip\onelineskip \hrule\vskip\onelineskip}
+  \setlength{\beforechapskip}{3em}
+  \setlength{\afterchapskip}{3em}
+
 }
 
+\makeatother
+
 \makepagestyle{deposit}
- 
+
 \makeatletter
- 
 \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
 \renewcommand{\sectionmark}[1]{\markboth{#1}{}}
  
@@ -188,7 +155,6 @@
 \makeevenhead{deposit}{\thepage}{}{}
 \makeoddhead{deposit}{}{}{\thepage}
 \makeatother
-
 %%% set up page numbering for chapter pages to satisfy UW requirements
 %%% NB: You will want to delete until the ``SNIP'' mark if you are
 %%% making a ``nice'' copy
@@ -200,15 +166,6 @@
 
 %%% bib nonsense
 \makeatletter
-%\newenvironment{wb-bib}[1]{%
-%  \chapter*{references}
-%\ifnobibintoc\else 
-%\phantomsection 
-%\addcontentsline{toc}{chapter}{References} 
-%\fi 
-%\prebibhook
-%  \begin{bibitemlist}{#1}}{\end{bibitemlist}\postbibhook}
-
 \AtBeginDocument{%
   \@ifpackageloaded{natbib}{% natbib is loaded
     \addtodef{\endthebibliography}{}{\vskip-\lastskip\postbibhook}
@@ -221,3 +178,20 @@
     \renewcommand{\bibsection}{\@memb@bsec}}{}
 }
 \makeatother
+
+%%%%% begin convenience definitions
+
+% % % DEFINITIONS FOR AN COMPATIBILITY % % %
+\usepackage{ifthen}
+\newboolean{bwfigurespreferredswitch}
+\setboolean{bwfigurespreferredswitch}{false}
+%\setboolean{bwfigurespreferredswitch}{true}
+\providecommand{\combinedfigure}[3]{%
+\ifthenelse{\boolean{bwfigurespreferredswitch}}%
+{\includegraphics[#1]{#2}}%
+{\includegraphics[#1]{#3}}%
+}
+
+\usepackage{hyperref}
+%%% Get rid of ugly borders around PDF hyperlinks (e.g. for cross-references, bib entries, or URLs)
+\hypersetup{pdfborder = 0 0 0}

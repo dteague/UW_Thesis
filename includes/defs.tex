@@ -1,64 +1,111 @@
 % defs.tex -- wbepi environment for chapter epigraphs and other useful defs.
-%
-% Wisconsin dissertation template
-% Copyright (c) 2008 William C. Benton.  All rights reserved.
-%
-% This program can redistributed and/or modified under the terms
-% of the LaTeX Project Public License Distributed from CTAN
-% archives in directory macros/latex/base/lppl.txt; either
-% version 1 of the License, or (at your option) any later version.
-%
-% This program includes other software that is licensed under the
-% terms of the LPPL and the Perl Artistic License; see README for details.
-%
-% You, the user, still hold the copyright to any document you produce
-% with this software (like your dissertation).
+\newcommand{\chisquare}{\ensuremath{\chi^{2}}\xspace}
+\newcommand{\Order}{\ensuremath{\mathcal{O}}\xspace}
+\DeclareMathOperator{\tr}{tr}
 
+\long\def\mbox#1{\leavevmode\hbox{#1}}
 
-%% put lstnewenvironment declarations here, if you're using listings
+\newcommand{\ptratio}{\ensuremath{p_{\mathrm{T}}^{\text{ratio}}}\xspace}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{s}{>{\hsize=.5\hsize}X}
+\newcommand{\Imini}{\mathcal{I}_{\text{mini}}\xspace}
 
-%% end lstnewenvironment declarations
+% Commands for samples
+\newcommand{\Pj}{\ensuremath{\symrm{j}}\xspace}
+\newcommand{\PQt}{\ensuremath{\symrm{t}}\xspace}
+\newcommand{\PQb}{\ensuremath{\symrm{b}}\xspace}
+\newcommand{\Pq}{\ensuremath{\symrm{q}}\xspace}
+\newcommand{\PW}{\ensuremath{\symrm{W}}\xspace}
+\newcommand{\PZ}{\ensuremath{\symrm{Z}}\xspace}
+\newcommand{\PZpr}{\ensuremath{\symrm{Z}'\kern-1.5pt}\xspace}
+\newcommand{\PH}{\ensuremath{\symrm{H}}\xspace}
+\newcommand{\PGg}{\ensuremath{\gamma}\xspace}
+\newcommand{\Pe}{\ensuremath{\symrm{e}}\xspace}
+\newcommand{\Pm}{\ensuremath{\mu}\xspace}
+\newcommand{\Pg}{\ensuremath{\symrm{g}}\xspace}
 
-%% I put convenience definitions that will go in several chapters here
+\newcommand{\ttbar}{\ensuremath{\PQt\bar{\PQt}}\xspace}
+\newcommand{\Zjets}{\ensuremath{\PZ{+}\text{Jets}}\xspace}
+\newcommand{\Wjets}{\ensuremath{\PW\hspace{-1pt}{+}\text{Jets}}\xspace}
+\newcommand{\WZ}{\ensuremath{\PW\PZ}\xspace}
 
-%%%%% begin convenience definitions
+\newcommand{\tttw}{\ensuremath{\PQt\PQt\PQt\PW}\xspace}
+\newcommand{\tttj}{\ensuremath{\PQt\PQt\PQt\Pj}\xspace}
+\newcommand{\tttb}{\ensuremath{\PQt\PQt\PQt\PQb}\xspace}
+\newcommand{\tttq}{\ensuremath{\PQt\PQt\PQt\symrm{q}}\xspace}
+\newcommand{\ttt}{\ensuremath{\PQt\PQt\PQt}\xspace}
+\newcommand{\tttt}{\ttbar{}\ttbar}
 
-\makeatletter
-\newcommand{\wb@episource}{}
-\newenvironment{wbepi}[1]{\begin{quote}\renewcommand{\wb@episource}{#1}\itshape}{\par\upshape \raggedleft --- \textsc{\wb@episource}\\ \end{quote}}
-\makeatother
+\newcommand{\tth}{\ensuremath{\PQt\PQt\PH}\xspace}
+\newcommand{\ttz}{\ensuremath{\PQt\PQt\PZ}\xspace}
+\newcommand{\ttw}{\ensuremath{\PQt\PQt\PW}\xspace}
 
-%%%%% SVN
-\IfFileExists{svn-multi.sty}{%
-\usepackage{svn-multi}%
-%%% Uncomment the second one and comment out the first one if you want
-%%% to include subversion revision information in each file.
-\newcommand{\vcinfo}{}%
-%\newcommand{\vcinfo}{\begin{centering}\fbox{\fbox{\parbox{5in}{Author: \svnauthor\\Revision: \svnfilerev\\Last changed on: \svnfiledate\\URL: \svnkw{HeadURL}}}}\\[1em]\end{centering}}%
-}{%
-\newcommand{\svnidlong}[4]{}%
-\newcommand{\svnfilerev}{}%
-\newcommand{\svnauthor}{}%
-\newcommand{\svnfiledate}{}%
-\newcommand{\svnkw}{}%
-\newcommand{\vcinfo}{}%
-}
-%% MISC DEFINITIONS
-\newcommand{\roots}{\ensuremath{\sqrt{\text{s}}}}
-\newcommand{\mb}{\ensuremath{\text{mb}\,}}
-\newcommand{\fb}{\ensuremath{\text{fb}\,}}
-\newcommand{\kg}{\ensuremath{\text{kg}\,}}
-\newcommand{\chisquare}{\ensuremath{\chi^{2}\,}}
-\newcommand{\Order}{\ensuremath{\mathcal{O}}}
+\newcommand{\ttX}{\ensuremath{\ttbar{+}\symrm{X}}\xspace}
+\newcommand{\ttXY}{\ensuremath{\ttbar{+}\symrm{XY}}\xspace}
 
-% % % DEFINITIONS FOR AN COMPATIBILITY % % %
-\usepackage{ifthen}
-\newboolean{bwfigurespreferredswitch}
-\setboolean{bwfigurespreferredswitch}{false}
-%\setboolean{bwfigurespreferredswitch}{true}
-\providecommand{\combinedfigure}[3]{%
-\ifthenelse{\boolean{bwfigurespreferredswitch}}%
-{\includegraphics[#1]{#2}}%
-{\includegraphics[#1]{#3}}%
-}
-%%%%% end convenience definitions
+\newcommand{\Xg}{\ensuremath{\symrm{X}+\gamma}\xspace}
+
+\newcommand{\tW}{\ensuremath{\PQt\PW}\xspace}
+\newcommand{\JPsi}{\ensuremath{J\mspace{-2mu}/\mspace{-2mu}\psi}\xspace} % J/Psi (no mass)
+
+\newcommand{\Nj}{\ensuremath{N_{\Pj}}\xspace}
+\newcommand{\Nb}{\ensuremath{N_{\PQb}}\xspace}
+
+\newcommand{\tsup}{\textsuperscript}
+\newcommand{\tsub}{\textsubscript}
+\renewcommand{\th}{\textsuperscript{th}\xspace}
+
+\newcommand{\citeneeded}{\textcolor{red}{\Huge\textasteriskcentered}}
+\newcommand{\DR}{\ensuremath{\Delta R}\xspace}
+
+\DeclareSIUnit\barn{b}
+\DeclareSIUnit\fb{\femto\barn}
+\DeclareSIUnit\ifb{\per\femto\barn}
+
+% Some shorthand
+% turn off italics
+\newcommand {\etal}{\mbox{et al.}\xspace} %et al. - no preceding comma
+\newcommand {\ie}{\mbox{i.e.}\xspace}     %i.e.
+\newcommand {\eg}{\mbox{e.g.}\xspace}     %e.g.
+\newcommand {\etc}{\mbox{etc.}\xspace}     %etc.
+\newcommand {\vs}{\mbox{\textsl{vs.}}\xspace}      %vs.
+
+\newcommand{\abs}[1]{\ensuremath{\lvert #1 \rvert}\xspace}
+
+\newcommand{\pt}{\ensuremath{p_{\mathrm{T}}}\xspace}
+\newcommand{\ET}{\ensuremath{E_{\mathrm{T}}}\xspace}
+\newcommand{\HT}{\ensuremath{H_{\mathrm{T}}}\xspace}
+\newcommand{\mT}{\ensuremath{m_{\mathrm{T}}}\xspace}
+\newcommand{\mTii}{\ensuremath{m_{\mathrm{T2}}}\xspace}
+\newcommand{\ETm}{\ensuremath{E_{\mathrm{T}}^{\text{miss}}}\xspace}
+\newcommand{\MET}{\ETm}
+\newcommand{\GeV}{\ensuremath{\,\text{Ge\hspace{-.08em}V}}\xspace}
+\newcommand{\pb}{\unit{\pico\barn}}
+\newcommand{\tev}{\ensuremath{\,\text{Te\hspace{-.08em}V}}\xspace}
+\newcommand{\gev}{\GeV}
+
+\newcommand{\data}{\ensuremath{\text{data}}}
+\newcommand{\MC}{\ensuremath{\text{MC}}}
+\newcommand{\Pois}{\ensuremath{\text{Pois}}}
+\newcommand{\logN}{\ensuremath{\text{LogN}}}
+
+\newcommand{\gmu}{\ensuremath{\gamma_{\kern-3pt\mu}}\xspace}
+\newcommand{\gmunull}{\ensuremath{\gamma_{\kern-1.5pt0}}\xspace}
+\newcommand{\bbar}[1]{\mkern 1.5mu\overline{\mkern-1.5mu#1}}
+\newcommand{\dmu}{\ensuremath{\partial_{\kern-2pt\mu}}}
+\newcommand{\gupmu}{\ensuremath{\gamma^{\kern-1pt\mu}}}
+
+\newcommand{\Hquad}{\hspace{0.5em}}
+\newcommand{\antiK}{\bbar{K}{}^{0}}
+\newcommand{\psipb}{\bbar{\psi}{}^{\prime}}
+
+\newcommand{\Uone}{\ensuremath{\symrm{U}(1)}\xspace}
+\newcommand{\SU}[1]{\ensuremath{\symrm{SU}(#1)}\xspace}
+\renewcommand{\|}{|\hspace{1pt}}
+\newcommand{\?}{\hspace{1pt}}
+\declareslashed{}{/}{.1}{0}{\EuScript{D}}
+\newcommand{\tthMVA}{\ensuremath{\tth{-}\text{MVA}}\xspace}
+\newcommand{\ttzCR}{\ensuremath{\ttz{-}\text{CR}}\xspace}
+\newcommand{\EWK}{\ensuremath{\symrm{EWK}}\xspace}
+\newcommand{\onehalf}{\ensuremath{\text{\sfrac{1}{2}}}\xspace}

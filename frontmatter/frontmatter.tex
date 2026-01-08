@@ -1,34 +1,41 @@
-\svnidlong{$LastChangedBy$}{$LastChangedRevision$}{$LastChangedDate$}{$HeadURL: http://freevariable.com/dissertation/branches/diss-template/frontmatter/frontmatter.tex $}
-\vcinfo{}
+\documentclass[../dissertation.tex]{subfiles}
 
-%%% SOME OF THIS CODE IS ADAPTED FROM THE VENERABLE withesis.cls
+\begin{document}
 
 % COPYRIGHT PAGE
-%  - To include a copyright page use \copyrightpage
-\copyrightpage
+\newpage
+\thispagestyle{empty}    % No page number
+\addtocounter{page}{-1}
+\chapter*{}            % Required for \vfill to work
+\vfill
 
-% DEDICATION
-\begin{dedication}
-	\emph{Dedicate your stuff here!!}
-\end{dedication}
+% Colophon. Comment block if you want to remove
+\textsc{\Large Colophon}
+\vspace{1em}
+
+\begin{minipage}{0.6\textwidth}
+  \input{colophon}
+\end{minipage}
+\vspace{3em}
+% End of colophon
+%
+\begin{center}
+  \begin{minipage}{11cm}
+    \begin{mdframed}
+      \centering
+      Copyright \copyright\ \the\year{} by \thesisauthor. All rights reserved.
+    \end{mdframed}
+  \end{minipage}
+\end{center}
 
 %% BEGIN PAGESTYLE
-
-%%% You can pick a pagestyle if you want; see the memoir class
-%%% documentation for more info.  The default ``deposit'' option meets
-%%% the UW thesis typesetting requirements but is probably
-%%% unsatisfactory for making a version of your dissertation that
-%%% won't be deposited to the graduate school (e.g. for web or a nice
-%%% printed copy)
-
-%\chapterstyle{deposit}
-\chapterstyle{default}
+\chapterstyle{regular}
 \pagestyle{deposit}
 
 
 % ACKNOWLEDGMENTS
 \begin{acks}
-\input{frontmatter/acks}
+  \input{frontmatter/acks}
 \end{acks}
 
 % CONTENTS, TABLES, FIGURES
@@ -52,43 +59,27 @@
 \renewcommand{\cftsectionfont}{\normalfont} 
 \renewcommand{\cftsubsectionfont}{\itshape} 
 \renewcommand{\cftchapterpagefont}{\normalfont} 
-\renewcommand{\cftchapterpresnum}{\bfseries} 
-%\renewcommand{\cftchapterleader}{} 
-%\renewcommand{\cftsectionleader}{} 
-%\renewcommand{\cftchapterafterpnum}{\cftparfillskip} 
-%\renewcommand{\cftsectionafterpnum}{\cftparfillskip} 
+\renewcommand{\cftchapterpresnum}{\bfseries}
 
-% \captionnamefont{\small\sffamily} 
-% \captiontitlefont{\small\sffamily} 
-
-% \renewcommand{\contentsname}{contents}
-% \renewcommand{\listfigurename}{list of figures}
-% \renewcommand{\listtablename}{list of tables}
-\setcounter{tocdepth}{3}
-\setcounter{secnumdepth}{3}
+\chapterstyle{verville}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
 \tableofcontents
-
-%\clearpage
-%\listoftables
-%
-%\clearpage
-%\listoffigures
-
 \clearpage
-% NOMENCLATURE
-% \begin{conventions}
-% % \begin{description}
-% % \item{\makebox[0.75in][l]{term}
-% %        \parbox[t]{5in}{definition\\}}
-% % \end{description}
-% \input{conventions}
-% \end{conventions}
 
 % ABSTRACT
+\chapterstyle{regular}
+% UMI is the format for the thesis submitted to the university
 \begin{umiabstract}
   \input{frontmatter/abstract}
 \end{umiabstract}
 
 \clearpage\pagenumbering{arabic}
 
-%%% END STUFF TAKEN FROM WITHESIS EXAMPLE FILE
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-output-dir: "../build"
+%%% TeX-master: "../dissertation"
+%%% End:

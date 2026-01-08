@@ -1,0 +1,27 @@
+\documentclass[../dissertation.tex]{subfiles}
+
+\begin{document}
+\chapter{Introduction}
+\lettrine{P}{article physics} is something cool.
+
+
+% Example of how to do figures in subfile. image directory must be in the
+% chapter directory! Refering to anything outside of it will requiring
+% ../<blah>.
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{images/a_file.pdf}
+  \caption{A caption}
+  \label{fig:figure}
+\end{figure}
+
+\end{document}
+
+%%% Emacs stuff for compiling by just running C-c C-c with Auxtex, but
+%%% ignore/remove if using some other editor
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-output-dir: "build"
+%%% TeX-master: "../dissertation"
+%%% End:
